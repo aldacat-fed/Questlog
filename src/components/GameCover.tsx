@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useLanguage } from "../hooks/useLanguage";
+import { localCoverPaths } from "../utils/cover";
 
 interface GameCoverProps {
   title: string;
@@ -7,11 +8,21 @@ interface GameCoverProps {
 }
 
 export default function GameCover({ title, coverUrl }: GameCoverProps) {
-  const { t } = useLanguage();
-  const [failed, setFailed] = useState(false);
+  const sources = [...localCoverPaths(title), coverUrl].filter(Boolean);
 
-  // Saknas omslaget (eller går det inte att ladda) visas en platshållare
-  if (!coverUrl || failed) {
+  return <CoverImage key={sources.join("|")} title={title} sources={sources} />;
+}
+
+interface CoverImageProps {
+  title: string;
+  sources: string[];
+}
+
+function CoverImage({ title, sources }: CoverImageProps) {
+  const { t } = useLanguage();
+  const [index, setIndex] = useState(0);
+
+  if (index >= sources.length) {
     return (
       <div className="cover cover--empty" aria-label={t("cover.none", { title })}>
         <span>{title.slice(0, 2)}</span>
@@ -22,10 +33,10 @@ export default function GameCover({ title, coverUrl }: GameCoverProps) {
   return (
     <img
       className="cover"
-      src={coverUrl}
+      src={sources[index]}
       alt={t("cover.alt", { title })}
       loading="lazy"
-      onError={() => setFailed(true)}
+      onError={() => setIndex((i) => i + 1)}
     />
   );
 }
