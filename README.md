@@ -8,7 +8,7 @@
 
 Questlog är min spelbacklog. Jag lägger till spel jag vill spela, spelar just nu, har klarat eller lagt ner. Jag kan filtrera listan, öppna ett spel, ändra status, betyg och anteckningar, och ta bort spel. Appen pratar med [Questlog API](https://questlog-api.vercel.app/docs).
 
-- **Vercel:** https://questlog-two-orcin.vercel.app
+- **Vercel:** https://game-questlog.vercel.app
 - **GitHub:** https://github.com/aldacat-fed/Questlog
 - **Mitt handle:** `game-questlog`
 - **Betyg jag siktar på:** VG
