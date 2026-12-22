@@ -21,3 +21,7 @@ it('ger en sökväg per filformat', () => {
     '/covers/celeste.webp'
   ])
 })
+
+it('ger inga sökvägar när titeln saknar bokstäver a-z och siffror (gränsfall)', () => {
+  expect(localCoverPaths('東京')).toEqual([])
+})
