@@ -2,11 +2,6 @@ import type { Page } from '@playwright/test';
 import { test, expect } from './fixtures';
 import type { Game } from '../src/types';
 
-// ---------------------------------------------------------------
-// Mockat API
-// Testerna pratar inte med det riktiga Questlog-API:et. Då blir de
-// stabila (samma data varje gång) och skräpar inte ner min riktiga backlog.
-// ---------------------------------------------------------------
 
 const START_GAMES: Game[] = [
   { id: '1', title: 'Hades', platform: 'PC', status: 'playing', rating: 4, coverUrl: '', notes: '' },
@@ -99,8 +94,6 @@ test.describe('Spellistan och filter', () => {
   });
 
   test('NEGATIVT: visar felmeddelande när servern inte svarar', async ({ page }) => {
-    // Ersätter mocken: alla anrop till API:et misslyckas
-    await page.unroute(API);
     await page.route(API, (route) => route.abort());
     await page.reload();
 
