@@ -15,5 +15,9 @@ export function coverFileName(title: string): string {
 
 export function localCoverPaths(title: string): string[] {
   const slug = slugify(title);
+  // om slug är tom, returnera en tom lista
+  if (!slug) {
+    return [];
+  }
   return EXTENSIONS.map((ext) => `/covers/${slug}.${ext}`);
 }
