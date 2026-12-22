@@ -6,6 +6,7 @@ import { defineConfig, devices } from '@playwright/test';
  */
 export default defineConfig({
   testDir: './tests',
+  testMatch: '**/*.spec.ts',
   // Coverage: rensas före och rapport skapas efter testerna (bara med `npm run test:coverage`)
   globalSetup: './tests/global-setup.ts',
   globalTeardown: './tests/global-teardown.ts',
