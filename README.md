@@ -1,5 +1,59 @@
 # Questlog
 
+
+## Testning (Inlämningsuppgift 2)
+
+**Betyg jag siktar på:** G
+
+### Köra testerna
+
+```bash
+npm install
+npx playwright install chromium
+npm test
+```
+
+| Kommando | Vad det gör |
+| --- | --- |
+| `npm test` | Kör alla tester |
+| `npm run test:unit` | Kör enhets- och integrationstesterna (Vitest) |
+| `npm run test:e2e` | Kör E2E-testerna (Playwright) |
+
+### Testtabell
+
+| Testfil | Typ | Vad testas | Vad mockas |
+| --- | --- | --- | --- |
+| `cover.test.ts` | Enhet | `slugify` med vanlig titel, accenter och tom titel | Inget |
+| `cover.test.ts` | Enhet | `localCoverPaths` med vanlig titel och titel utan a–z | Inget |
+| `questlogApi.test.ts` | Enhet | API-funktionerna vid lyckat svar, 404 och 500 | `fetch` |
+| `GameForm.test.tsx` | Enhet | Formuläret skickar rätt data och stoppar en tom titel | Funktionen `onSubmit` |
+| `GamesPage.test.tsx` | Integration | Listan visar spel från API:et | `fetch` |
+| `GamesPage.test.tsx` | Integration | En text visas när listan är tom | `fetch` |
+| `GamesPage.test.tsx` | Integration | Fel vid 500, och Retry hämtar listan igen | `fetch` |
+| `questlog.spec.ts` | E2E | Lista, filter, lägga till spel, språk och nätverksfel | Nätverksanrop via `page.route` |
+
+### Buggen jag hittade
+
+**Test som misslyckades:** "ger inga sökvägar när titeln saknar bokstäver a-z och siffror (gränsfall)" i `cover.test.ts`.
+
+**Orsak:** Appen gör om spelets titel till ett filnamn för omslagsbilden. En titel som `東京` har inga bokstäver a–z, så filnamnet blev tomt. Då letade appen efter bilder som inte finns, till exempel `/covers/.jpg`.
+
+**Åtgärd:** Jag la till en `if`-sats i `src/utils/cover.ts`. Om filnamnet är tomt returnerar funktionen en tom lista.
+
+![Rött test som visar buggen](docs/tests-failed.png)
+
+### Reflektion
+
+Det är bra att mocka när koden använder något som jag inte styr över, till exempel ett API. Testerna blir snabba, ger samma resultat varje gång och fungerar utan internet. Jag kan också testa fel som är svåra att få fram på riktigt, som ett 500-fel. Det är inte bra att mocka enkla funktioner som `slugify`, för då testar man inte den riktiga koden. En mock visar inte heller om det riktiga API:et har ändrats. Jag har använt AI (Claude) som en handledare som guidat mig steg för steg. Den hjälpte mig att förstå vad jag skulle göra och i vilken ordning, samt att planera arbetet och förklara olika delar mer utförligt. På så sätt blev det enklare för mig att förstå och genomföra uppgifterna.
+
+### Skärmdump av gröna tester
+
+Enhetstester och integrationstester:
+
+![Gröna enhetstester och integrationstester](docs/tests-green.png)
+
+---
+
 🇸🇪 [Svenska](#svenska) | 🇬🇧 [English](#english)
 
 ---
