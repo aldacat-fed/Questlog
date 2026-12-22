@@ -21,7 +21,7 @@ it('kastar errors.notFound när spelet inte finns (404)', async () => {
   await expect(getGame('999')).rejects.toThrow('errors.notFound')
 })
 
-it('kastar errors.generic när spelet inte finns (500)', async () => {
+it('kastar errors.generic när servern kraschar (500)', async () => {
   const fetchMock = vi.fn().mockResolvedValue(new Response('{}', { status: 500 }))
   vi.stubGlobal('fetch', fetchMock)
 
