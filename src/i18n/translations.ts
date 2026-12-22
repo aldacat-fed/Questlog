@@ -3,7 +3,7 @@ export type Language = "en" | "sv" | "bs";
 export const LANGUAGES: { code: Language; label: string; name: string }[] = [
   { code: "en", label: "EN", name: "English" },
   { code: "sv", label: "SV", name: "Svenska" },
-  { code: "bs", label: "BS/SR", name: "Bosanski / Srpski" },
+  { code: "bs", label: "SR", name: "Srpski" },
 ];
 
 const en = {

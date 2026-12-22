@@ -18,7 +18,7 @@ export default function GameCard({ game }: GameCardProps) {
           <p className="card__platform">{game.platform}</p>
           <div className="card__meta">
             <StatusBadge status={game.status} />
-            {game.rating !== null && <StarRating value={game.rating} onChange={function (): void {throw new Error("Function not implemented.");}} />}
+            {game.rating !== null && <StarRating value={game.rating} />}
           </div>
         </div>
       </Link>

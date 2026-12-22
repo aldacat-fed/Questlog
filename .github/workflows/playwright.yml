@@ -1,4 +1,4 @@
-name: Playwright Tests
+name: Lint & E2E-tester
 on:
   push:
     branches: [ main, master ]
@@ -15,8 +15,10 @@ jobs:
         node-version: lts/*
     - name: Install dependencies
       run: npm ci
+    - name: Lint (ESLint)
+      run: npm run lint
     - name: Install Playwright Browsers
-      run: npx playwright install --with-deps
+      run: npx playwright install --with-deps chromium
     - name: Run Playwright tests
       run: npx playwright test
     - uses: actions/upload-artifact@v4
